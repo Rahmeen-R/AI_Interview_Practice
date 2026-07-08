@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Practice</title>
+
+    <!-- Linking the external CSS file stored in /static/style.css -->
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <!-- Main title of the page -->
+    <h1 class="title">AI Interview Practice</h1>
+
+    <!-- Introductory text -->
+    <p class="intro">Welcome to the AI interview Practice Tool.</p><br><br>
+
+    <!-- Form that sends data to Flask backend using POST method -->
+    <form method="POST" action="/">
+        
+        <!-- User details section -->
+        <h3>Your details:</h3><br><br>
+
+        <!-- Name input field -->
+        <label for="name">Your name:</label><br><br>
+        <input type="text" id="name" name="name" placeholder="Enter name"><br><br>
+
+        <!-- Email input field -->
+        <label for="email">Your email:</label><br><br>
+        <input type="email" id="email" name="email" placeholder="Enter email"><br><br>
+
+        <!-- Job role selection -->
+        <h2>Choose your job role:</h2>
+        <p>Select one of these roles:</p>
+        <select name="role" id="role">
+            <option value="Junior Developer">Junior Developer</option>
+            <option value="AI Engineer">AI Engineer</option>
+            <option value="Front-End Developer">Front-End Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+        </select><br><br>
+
+        <!-- Question type selection -->
+        <h2>Choose question type</h2>
+        <p>Choose type of questions you want to practice:</p>
+        <select name="qtype" id="qtype">
+            <option value="Behavioral">Behavioral</option>
+            <option value="Technical">Technical</option>
+            <option value="System Design">System Design</option>
+            <option value="Coding">Coding</option>
+        </select><br><br>
+
+        <!-- Submit button -->
+        <h2>Start Practice</h2>
+        <button type="submit">Generate Questions</button><br><br>
+    </form>
+
+    <!-- AI-generated question and answer displayed here -->
+    <h2>AI Interview Questions with Answers:</h2>
+    <p id="ai-question">{{ question }}</p>
+    <p id="ai-answer">{{ answer }}</p>
+
+    <!-- Explanation section -->
+    <h2>How it works</h2>
+    <p class="note">This page will show an AI-generated interview question based on your role.</p>
+    
+</body>
+</html>
