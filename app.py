@@ -18,39 +18,40 @@ app = Flask(__name__)
 
 # Function to generate interview question + answer using Gemini
 def generate_question(role, qtype):
-
     # Prompt sent to the AI model
-    prompt = f"""Generate interview questions with answers according to job role and question type.As your are an AI interview practice tool
-    Role:{role}
-    Question_type : {qtype}
-    Formate your response EXACTLY like this:
-    Question: <your question>
-    Answer: <your answer> """  
+    prompt = f"""Generate interview questions with answers according to job role and question type. You are an AI interview practice tool.
+    Role: {role}
+    Question type: {qtype}
+    Format your response EXACTLY like this:
+    Question: <your question here>
+    Answer: <your detailed answer here>"""
 
     # Sending the prompt to Gemini model
     response = Client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt
     )
+    # Extracting the text response and cleaning markdown
+    text = response.text.replace("**", "").replace("*", "")
 
-    # Extracting the text response
-    text = response.text
-
-    # Variables to store extracted question and answer
     question = ""
     answer = ""
 
-    # Splitting the response into lines to find Question/Answer
-    lines = text.split("\n")
-    for line in lines:
-        if line.startswith("Question"):
-            # Removing "Question:" and cleaning spaces
-            question = line.replace("Question:", "").strip()
-        elif line.startswith("Answer"):
-            # Removing "Answer:" and cleaning spaces
-            answer = line.replace("Answer:", "").strip()
+    # Find the position of Question: and Answer: markers (case-insensitive)
+    q_idx = text.lower().find("question:")
+    a_idx = text.lower().find("answer:")
 
-    # Returning extracted values
+    # Extract everything between "Question:" and "Answer:" as the question
+    # Extract everything after "Answer:" as the answer (multi-line supported)
+    if q_idx != -1 and a_idx != -1 and a_idx > q_idx:
+        question = text[q_idx + len("question:"):a_idx].strip()
+        answer = text[a_idx + len("answer:"):].strip()
+    elif a_idx != -1:
+        answer = text[a_idx + len("answer:"):].strip()
+    else:
+        # Fallback if Gemini didn't follow the format
+        answer = text.strip()
+
     return question, answer
 
 
